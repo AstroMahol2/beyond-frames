@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#000000">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Beyond Frames">
+  <link rel="apple-touch-icon" href="icon-180.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <title>Beyond Frames</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="app">
+    <main id="view"></main>
+    <button id="resume" class="resume" hidden></button>
+    <nav class="tabbar" id="tabbar">
+      <button data-tab="workout"><span class="ico" data-icon="dumbbell"></span><span>Allenamento</span></button>
+      <button data-tab="library"><span class="ico" data-icon="list"></span><span>Esercizi</span></button>
+      <button data-tab="food"><span class="ico" data-icon="egg"></span><span>Proteine</span></button>
+      <button data-tab="history"><span class="ico" data-icon="clock"></span><span>Storico</span></button>
+    </nav>
+  </div>
+  <section id="session" class="cover" hidden></section>
+  <div id="rest" class="rest" hidden>
+    <i id="rest-b"></i>
+    <div class="nm"><small>Recupero</small><span id="rest-n"></span></div>
+    <b id="rest-t" class="num"></b>
+    <button data-act="rest-adj" data-d="-15" aria-label="Togli 15 secondi">−15</button>
+    <button data-act="rest-adj" data-d="15" aria-label="Aggiungi 15 secondi">+15</button>
+    <button class="skip" data-act="rest-skip">Salta</button>
+  </div>
+  <div id="sheet-root"></div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
