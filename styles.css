@@ -19,6 +19,8 @@
   --st: env(safe-area-inset-top, 0px);
   --sb: env(safe-area-inset-bottom, 0px);
   --ease: cubic-bezier(.22, 1, .36, 1);
+  --drop: 0px; /* quanto scendere sotto il viewport: vedi display-mode standalone */
+  --tabpad: max(4px, calc(var(--sb) - 12px));
   color-scheme: dark;
 }
 
@@ -67,12 +69,19 @@ input { font: inherit; color: inherit; caret-color: var(--tint); }
 .ico { display: inline-flex; width: 1.4em; height: 1.4em; flex: none; }
 .ico svg { width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
 
+/* Dalla schermata Home iOS può dare un viewport più corto dello schermo e lasciare una fascia vuota in basso.
+   100vh è lo schermo intero: --drop è la differenza (0 dove il problema non c'è). */
+@media (display-mode: standalone), (display-mode: fullscreen) {
+  :root { --drop: max(0px, 100vh - 100%); }
+  html, body { height: 100vh; }
+}
+
 /* ---------- shell ---------- */
-#app { position: fixed; inset: 0; display: flex; flex-direction: column; }
+#app { position: fixed; inset: 0 0 calc(-1 * var(--drop)); display: flex; flex-direction: column; }
 #view { flex: 1; position: relative; overflow: hidden; }
 .page {
   position: absolute; inset: 0; overflow-y: auto; -webkit-overflow-scrolling: touch;
-  padding: calc(var(--st) + 44px) 0 calc(var(--sb) + 120px);
+  padding: calc(var(--st) + 44px) 0 calc(var(--sb) + 110px);
   background: var(--bg);
 }
 .page.push-in { animation: pushIn .32s var(--ease); }
@@ -179,7 +188,7 @@ button.row:active, .row.tap:active { background: var(--fill); }
 .tabbar {
   position: absolute; left: 0; right: 0; bottom: 0; z-index: 20;
   display: grid; grid-template-columns: repeat(4, 1fr);
-  padding: 6px 0 calc(var(--sb) + 4px);
+  padding: 6px 0 var(--tabpad);
   background: var(--bar);
   -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px);
   box-shadow: 0 -.5px 0 var(--sep);
@@ -189,7 +198,7 @@ button.row:active, .row.tap:active { background: var(--fill); }
 .tabbar button[aria-current="page"] { color: var(--tint); }
 
 .resume {
-  position: absolute; left: 8px; right: 8px; z-index: 19; bottom: calc(var(--sb) + 64px);
+  position: absolute; left: 8px; right: 8px; z-index: 19; bottom: calc(var(--tabpad) + 60px);
   display: flex; align-items: center; gap: 12px; padding: 10px 14px; border-radius: 14px; text-align: left;
   background: var(--bg3); box-shadow: 0 8px 24px rgba(0, 0, 0, .35);
 }
@@ -200,7 +209,7 @@ button.row:active, .row.tap:active { background: var(--fill); }
 
 /* ---------- session cover ---------- */
 .cover {
-  position: fixed; inset: 0; z-index: 30; background: var(--bg);
+  position: fixed; inset: 0 0 calc(-1 * var(--drop)); z-index: 30; background: var(--bg);
   display: flex; flex-direction: column;
   animation: coverIn .38s var(--ease);
 }
@@ -256,12 +265,12 @@ button.row:active, .row.tap:active { background: var(--fill); }
 .set-actions button:disabled { color: var(--label3); }
 
 /* ---------- sheets ---------- */
-.scrim { position: fixed; inset: 0; z-index: 40; background: var(--scrim); animation: fade .25s; }
+.scrim { position: fixed; inset: 0 0 calc(-1 * var(--drop)); z-index: 40; background: var(--scrim); animation: fade .25s; }
 .scrim.out { animation: fadeOut .22s forwards; }
 @keyframes fade { from { opacity: 0; } }
 @keyframes fadeOut { to { opacity: 0; } }
 .sheet {
-  position: fixed; left: 0; right: 0; bottom: 0; z-index: 41; top: calc(var(--st) + 12px);
+  position: fixed; left: 0; right: 0; bottom: calc(-1 * var(--drop)); z-index: 41; top: calc(var(--st) + 12px);
   background: var(--bg); border-radius: 12px 12px 0 0; display: flex; flex-direction: column;
   box-shadow: 0 -4px 30px rgba(0, 0, 0, .3);
   animation: coverIn .36s var(--ease);
@@ -294,7 +303,7 @@ button.row:active, .row.tap:active { background: var(--fill); }
 .setlist b { color: var(--label); font-weight: 600; }
 
 .toast {
-  position: fixed; left: 50%; bottom: calc(var(--sb) + 90px); z-index: 60; transform: translate(-50%, 20px); opacity: 0; pointer-events: none;
+  position: fixed; left: 50%; bottom: calc(var(--sb) + 90px - var(--drop)); z-index: 60; transform: translate(-50%, 20px); opacity: 0; pointer-events: none;
   background: var(--bg3); color: var(--label); padding: 10px 16px; border-radius: 22px; font-size: .9rem; font-weight: 500; white-space: nowrap;
   box-shadow: 0 8px 24px rgba(0, 0, 0, .3); transition: opacity .2s, transform .3s var(--ease);
 }
@@ -319,7 +328,7 @@ button.row:active, .row.tap:active { background: var(--fill); }
 .set-actions .tm { display: inline-flex; align-items: center; justify-content: center; gap: 6px; color: var(--tint); font-weight: 600; }
 
 .rest {
-  position: fixed; left: 8px; right: 8px; bottom: calc(var(--sb) + 8px); z-index: 35; overflow: hidden;
+  position: fixed; left: 8px; right: 8px; bottom: calc(max(8px, var(--sb) - 8px) - var(--drop)); z-index: 35; overflow: hidden;
   display: flex; align-items: center; gap: 6px; padding: 10px 10px 10px 14px; border-radius: 14px;
   background: var(--bg3); box-shadow: 0 8px 24px rgba(0, 0, 0, .35);
 }
